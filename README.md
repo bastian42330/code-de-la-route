@@ -15,6 +15,9 @@ La progression est enregistrée dans le navigateur, sur votre appareil.
 - 178 questions expliquées, dont 45 sur photo et 20 sur vidéo
 - 48 panneaux, avec un catalogue
 - Entraînement par thème et révision des erreurs
+- Révision du jour, composée selon vos erreurs et les questions jamais vues
+- Lecture des questions à voix haute, si le navigateur dispose d'une voix française
+- Résultat par thème après chaque examen blanc
 
 ## Limites
 
