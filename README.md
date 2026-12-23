@@ -6,7 +6,7 @@ Application pour s'entraîner à l'épreuve théorique du permis B (France). L'a
 
 ### Windows
 
-Téléchargez [CodeDeLaRoute.exe](https://github.com/bastian42330/code-de-la-route/raw/main/CodeDeLaRoute.exe) (environ 14 Mo) et ouvrez-le. L'application s'affiche dans sa propre fenêtre, avec Microsoft Edge ou, à défaut, le navigateur par défaut.
+Téléchargez [CodeDeLaRoute.exe](https://github.com/bastian42330/code-de-la-route/raw/main/CodeDeLaRoute.exe) (environ 14 Mo) et ouvrez-le. L'application s'affiche dans sa propre fenêtre, avec Microsoft Edge ou, à défaut, le navigateur par défaut. Elle utilise un profil Edge séparé : vos réglages Edge ne changent pas, et la progression est propre à l'exe.
 
 L'exe n'est pas signé : Windows peut afficher un avertissement au premier lancement. Le code du lanceur est dans [windows/Lanceur.cs](windows/Lanceur.cs), et `windows/construire.ps1` permet de refaire l'exe. Relancez ce script après chaque modification de `code-de-la-route.html`.
 

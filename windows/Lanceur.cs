@@ -4,12 +4,13 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Reflection;
+using System.Security.Cryptography;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Réviser le code de la route")]
 [assembly: AssemblyProduct("Réviser le code de la route")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
 
 static class Lanceur
 {
@@ -21,7 +22,15 @@ static class Lanceur
             string page = Extraire();
             string edge = TrouverEdge();
             if (edge != null)
-                Process.Start(new ProcessStartInfo(edge, "--app=\"" + new Uri(page).AbsoluteUri + "\"") { UseShellExecute = false });
+            {
+                // Profil réservé à l'application : elle marche même si JavaScript est désactivé
+                // ou si une extension bloque les scripts dans l'Edge habituel, qui n'est pas modifié.
+                string profil = Path.Combine(Path.GetDirectoryName(page), "profil");
+                Process.Start(new ProcessStartInfo(edge,
+                    "--app=\"" + new Uri(page).AbsoluteUri + "\" --user-data-dir=\"" + profil + "\"" +
+                    " --no-first-run --no-default-browser-check --disable-sync --disable-extensions --disable-background-mode")
+                    { UseShellExecute = false });
+            }
             else
                 Process.Start(page); // sans Edge : navigateur par défaut
         }
@@ -44,13 +53,23 @@ static class Lanceur
             using (GZipStream gz = new GZipStream(source, CompressionMode.Decompress))
             using (FileStream sortie = File.Create(temp))
                 gz.CopyTo(sortie);
-            File.Copy(temp, page, true);
+            // Ne pas réécrire un fichier identique : une fenêtre est peut-être en train de le lire
+            if (!Identiques(temp, page)) File.Copy(temp, page, true);
         }
         finally
         {
             File.Delete(temp);
         }
         return page;
+    }
+
+    static bool Identiques(string a, string b)
+    {
+        if (!File.Exists(b) || new FileInfo(a).Length != new FileInfo(b).Length) return false;
+        using (SHA256 h = SHA256.Create())
+        using (FileStream fa = File.OpenRead(a))
+        using (FileStream fb = File.OpenRead(b))
+            return BitConverter.ToString(h.ComputeHash(fa)) == BitConverter.ToString(h.ComputeHash(fb));
     }
 
     static string TrouverEdge()
