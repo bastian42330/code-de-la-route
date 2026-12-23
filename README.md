@@ -1,23 +1,28 @@
 # Réviser le code de la route
 
-Application pour s'entraîner à l'épreuve théorique du permis B (France). Elle tient dans un seul fichier et fonctionne sans installation ni connexion internet.
+Application pour s'entraîner à l'épreuve théorique du permis B (France). L'application tient dans un seul fichier et fonctionne sans installation ni connexion internet.
 
 ## Utilisation
 
 1. Téléchargez `code-de-la-route.html` (environ 18 Mo).
 2. Ouvrez-le dans un navigateur récent.
 
+En ligne (par exemple avec GitHub Pages), l'application peut aussi être installée sur un téléphone et s'ouvrir sans connexion après la première visite.
+
 La progression est enregistrée dans le navigateur, sur votre appareil.
 
 ## Contenu
 
 - Examen blanc : 40 questions, 20 secondes chacune, 35 bonnes réponses pour réussir
-- 178 questions expliquées, dont 45 sur photo et 20 sur vidéo
-- 48 panneaux, avec un catalogue
+- 249 questions expliquées, dont 45 sur photo et 20 sur vidéo
+- 66 panneaux, avec un catalogue et une recherche
+- Fiches de cours et calculateur de distance d'arrêt
 - Entraînement par thème et révision des erreurs
 - Révision du jour, composée selon vos erreurs et les questions jamais vues
 - Lecture des questions à voix haute, si le navigateur dispose d'une voix française
 - Résultat par thème après chaque examen blanc
+- Objectif quotidien et jours de suite
+- Sauvegarde de la progression dans un fichier, à reprendre sur un autre appareil
 
 ## Limites
 
